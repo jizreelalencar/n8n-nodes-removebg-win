@@ -1,0 +1,29 @@
+{
+  "name": "n8n-nodes-removebg-win",
+  "version": "0.1.0",
+  "description": "n8n node for removebg.win: remove image backgrounds. Drop-in replacement for the remove.bg API, which closed on December 1, 2026.",
+  "keywords": ["n8n-community-node-package", "background removal", "remove background", "remove.bg", "removebg", "image"],
+  "license": "MIT",
+  "homepage": "https://removebg.win/docs",
+  "author": { "name": "removebg.win", "email": "support@removebg.win" },
+  "repository": { "type": "git", "url": "git+https://github.com/jizreelalencar/n8n-nodes-removebg-win.git" },
+  "scripts": {
+    "build": "tsc && node -e \"for (const f of ['nodes/RemovebgWin/removebgWin.svg','credentials/removebgWin.svg']) require('fs').cpSync(f, 'dist/' + f)\"",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "files": ["dist"],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": ["dist/credentials/RemovebgWinApi.credentials.js"],
+    "nodes": ["dist/nodes/RemovebgWin/RemovebgWin.node.js"]
+  },
+  "devDependencies": {
+    "n8n-workflow": "*",
+    "typescript": "^5.8.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
